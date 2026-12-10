@@ -133,3 +133,47 @@
 .muestra.libre { background: var(--color-libre); }
 .muestra.ocupada { background: var(--color-ocupado); }
 .muestra.mantenimiento { background: var(--color-mantenimiento); }
+
+/* ============================================
+   Estilos para el Mapa SVG del Putumayo
+   ============================================ */
+
+/* Borde blanco general para todos los municipios */
+#mapa-putumayo .municipio {
+    stroke: #ffffff;
+    stroke-width: 1.5px;
+    transition: fill 0.3s ease;
+    cursor: pointer;
+}
+
+/* Colores según el estado (usando tus variables) */
+#mapa-putumayo .municipio.libre {
+    fill: var(--color-libre);
+}
+
+#mapa-putumayo .municipio.ocupada {
+    fill: var(--color-ocupado);
+}
+
+#mapa-putumayo .municipio.mantenimiento {
+    fill: var(--color-mantenimiento);
+}
+
+/* Efecto visual al pasar el mouse por encima */
+#mapa-putumayo .municipio:hover {
+    fill: var(--color-primario-claro);
+}
+
+/* Estilo para el texto de los nombres de los municipios en el mapa */
+#mapa-putumayo .etiquetas-mapa text {
+    fill: var(--color-texto);
+    font-family: var(--fuente-base);
+    font-weight: 600;
+    pointer-events: none; /* Evita que el texto bloquee el clic en el municipio */
+}
+
+/* Estilo para cuando el municipio está seleccionado (si decides agregar esa clase luego) */
+#mapa-putumayo .municipio.seleccionado {
+    stroke: var(--color-secundario);
+    stroke-width: 3px;
+}
