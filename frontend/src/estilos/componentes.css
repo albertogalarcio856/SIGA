@@ -1,10 +1,13 @@
-.accesos{
+/* ============================================
+   Accesos directos (Index)
+   ============================================ */
+.accesos {
     display: grid;
     gap: var(--espacio-3);
     padding: 0;
     list-style: none;
 }
-.accesos a{
+.accesos a {
     display: block;
     padding: var(--espacio-4);
     background: var(--color-superficie);
@@ -12,11 +15,13 @@
     border-radius: var(--radio);
     text-decoration: none;
     font-weight: 600;
-    border-left: 4px solid;
+    border-left: 4px solid var(--color-primario);
 }
 
-/* Tarjetas */
-.tarjeta{
+/* ============================================
+   Tarjetas y Contenedores
+   ============================================ */
+.tarjeta {
     display: flex;
     flex-direction: column;
     gap: var(--espacio-3);
@@ -27,121 +32,205 @@
 }
 
 /* Formulario de login */
-.formulario-angosto{
+.formulario-angosto {
     max-width: 26rem;
     margin: 0 auto;
 }
-
-.btn-login{
+.btn-login {
     text-align: center;
-
 }
 
-/* Vista de disponibilidad */
-.grilla-semanal{
+/* ============================================
+   Contenedor de Tablas (Scroll)
+   ============================================ */
+.tabla-contenedor {
+    overflow-x: auto;
+    padding-bottom: var(--espacio-2);
+}
+
+/* ============================================
+   Grilla Semanal de Disponibilidad
+   ============================================ */
+.grilla-semanal {
     display: grid;
-    grid-template-columns: 5.5rem repeat(6, minmax(6.5rem, 1fr));
+    /* Escritorio: Hora (4.5rem) y 6 días (1fr) */
+    grid-template-columns: 4.5rem repeat(6, 1fr); 
     gap: 2px;
     background: var(--color-borde);
     border: 2px solid var(--color-borde);
     border-radius: var(--radio);
-    min-width: 46rem;
     font-size: var(--texto-sm);
+    width: 100%;
 }
-.grilla-semanal [role="row"]{
+
+/* EN CELULARES: Todo cabe en una sola vista sin scroll */
+@media (max-width: 767px) {
+    .grilla-semanal {
+        min-width: 100%; 
+        /* Hora (3rem) y 6 días repartidos equitativamente */
+        grid-template-columns: 3rem repeat(6, 1fr); 
+        font-size: 0.65rem; 
+    }
+
+    .grilla-semanal [role="columnheader"], 
+    .grilla-semanal [role="rowheader"],
+    .celda-horario {
+        padding: 4px 2px; 
+        min-height: 2.5rem; 
+    }
+
+    .grilla-semanal [role="rowheader"] {
+        font-size: 0.6rem;
+    }
+
+    .celda-horario {
+        word-break: break-word;
+        line-height: 1.1;
+    }
+    
+    /* Ajuste del nombre del curso en móvil */
+    .curso-nombre {
+        font-size: 0.7em; 
+        word-break: break-word; 
+    }
+}
+
+/* Hace que los div con role="row" se comporten como partes de la grilla */
+.grilla-semanal [role="row"] {
     display: contents;
 }
-.grilla-semanal [role="columnheader"], [role="rowheader"]{
+
+
+.grilla-semanal [role="columnheader"], 
+.grilla-semanal [role="rowheader"] {
     background: var(--color-primario);
     color: var(--color-texto-claro);
     padding: var(--espacio-2);
     font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
 }
 
-.celda-horario{
+
+.celda-horario {
     padding: var(--espacio-2);
     min-height: 3rem;
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    word-wrap: break-word;
 }
-.celda-horario.libre{
+
+
+.curso-nombre {
+    font-size: 0.85em; 
+    line-height: 1.1;
+    display: block;
+    margin-top: 2px;
+}
+
+
+.celda-horario.libre {
     background: var(--color-libre);
     color: var(--color-libre-texto);
 }
-.celda-horario.ocupada{
+.celda-horario.ocupada {
     background: var(--color-ocupado);
     color: var(--color-ocupado-texto);
 }
+.celda-horario.mantenimiento {
+    background: var(--color-mantenimiento);
+    color: var(--color-mantenimiento-texto);
+}
 
-.grilla-semanal [role="cell"]:hover{
+/* Hover en las celdas */
+.grilla-semanal [role="cell"]:hover {
     background: var(--color-primario-claro);
     cursor: pointer;
 }
 
-.leyenda{
+/* ============================================
+   Leyenda
+   ============================================ */
+.leyenda {
     display: flex;
     flex-wrap: wrap;
     gap: var(--espacio-4);
     padding: 0;
     list-style: none;
     font-size: var(--texto-sm);
+    margin-bottom: var(--espacio-4);
 }
 
-.leyenda li{
+.leyenda li {
     display: flex;
     align-items: center;
     gap: var(--espacio-2);
 }
 
-.muestra{
+.muestra {
     width: 1rem;
     height: 1rem;
     border-radius: 3px;
     border: 1px solid var(--color-borde);
+    display: inline-block;
 }
-.muestra.libre{
+.muestra.libre {
     background: var(--color-libre);
 }
-.muestra.ocupada{
+.muestra.ocupada {
     background: var(--color-ocupado);
 }
+.muestra.mantenimiento {
+    background: var(--color-mantenimiento);
+}
 
-/* mapa de municipios */
-.mapa-dispisicion{
+/* ============================================
+   Mapa de Municipios
+   ============================================ */
+.mapa-dispisicion {
     display: grid;
     gap: var(--espacio-6);
 }
 
 @media (min-width: 1024px){
-    .mapa-dispisicion{
+    .mapa-dispisicion {
         grid-template-columns: 2fr 1fr;
         align-items: start;
     }
 }
 
-.mapa-figura{
+.mapa-figura {
     margin: 0;
 }
 
-.mapa{
+.mapa {
     width: 100%;
     height: auto;
 }
-.mapa path{
+.mapa path {
     fill: #99f6e4;
     stroke: #ffffff;
     stroke-width: 2;
     cursor: pointer;
     transition: fill 0.2s ease;
 }
-.mapa path:hover{
+.mapa path:hover {
     fill: #2dd4bf;
 }
-.mapa path:focus-visible{
+.mapa path:focus-visible {
     outline: none;
     fill: var(--color-secundario);
 }
 
-/* Formulario */
-.campo{
+/* ============================================
+   Formularios y Campos
+   ============================================ */
+.campo {
     margin: 0;
     min-width: 0;
     display: flex;
@@ -149,7 +238,7 @@
     gap: var(--espacio-1);
 }
 
-.campo label{
+.campo label {
     font-weight: 600;
     font-size: var(--texto-sm);
 }
@@ -169,19 +258,19 @@ select, input {
 select:hover, input:hover {
     border-color: var(--color-primario);
 }
-input:focus-visible, select:focus-visible{
+input:focus-visible, select:focus-visible {
     outline: 3px solid var(--color-secundario);
     border-color: var(--color-primario);
 }
 
-.error-campo{
+.error-campo {
     color: var(--color-error);
     font-size: var(--texto-sm);
     min-height: 1.25rem;
 }
 
-/* barra filtros */
-.barra-filtros{
+/* Barra de filtros */
+.barra-filtros {
     display: flex;
     flex-wrap: wrap;
     gap: var(--espacio-3);
@@ -189,44 +278,83 @@ input:focus-visible, select:focus-visible{
     padding: var(--espacio-4);
     border-radius: var(--radio-ls);
     border: 1px solid var(--color-borde);
+    margin-bottom: var(--espacio-6);
 }
 
-.barra-filtros .campo{
+.barra-filtros .campo {
     flex: 1 1 12rem;
 }
 
-/* Tablas */
-.tabla-contenedor
-{
-    overflow-x: auto;
-}
-
-.tabla{
+/* ============================================
+   Tablas de Datos Generales
+   ============================================ */
+.tabla {
     width: 100%;
     border-collapse: collapse;
     background: var(--color-superficie);
 }
-.tabla caption{
+.tabla caption {
     text-align: left;
     font-weight: 600;
     padding: var(--espacio-2) 0;
 }
-.tabla th, .tabla td{
+.tabla th, .tabla td {
     padding: var(--espacio-2) var(--espacio-3);
     border-bottom: 1px solid var(--color-borde);
     text-align: left;
     vertical-align: middle;
 }
-.tabla thead th{
+.tabla thead th {
     background: var(--color-primario);
-    color: aliceblue;
+    color: var(--color-texto-claro);
 }
-.tabla tbody tr:hover{
+.tabla tbody tr:hover {
     background: var(--color-primario-claro);
 }
 
-/* Formulario de la vista asignacion */
-.tarjeta_formulario fieldset{
+/* Tabla Responsive (Tarjetas en móvil) */
+@media (max-width: 767px) {
+    .tabla-tarjetas thead {
+        display: none;
+    }
+    
+    .tabla-tarjetas tbody tr {
+        display: block;
+        margin-bottom: var(--espacio-4);
+        border: 1px solid var(--color-borde);
+        border-radius: var(--radio);
+        background: var(--color-superficie);
+        padding: var(--espacio-3);
+    }
+    
+    .tabla-tarjetas tbody td, 
+    .tabla-tarjetas tbody th {
+        display: flex;
+        justify-content: space-between;
+        padding: var(--espacio-2) 0;
+        border-bottom: 1px solid var(--color-fondo);
+        text-align: right;
+    }
+    
+    .tabla-tarjetas tbody td:last-child, 
+    .tabla-tarjetas tbody th:last-child {
+        border-bottom: none;
+    }
+    
+    .tabla-tarjetas tbody td::before, 
+    .tabla-tarjetas tbody th::before {
+        content: attr(data-titulo);
+        font-weight: 600;
+        color: var(--color-texto-suave);
+        text-align: left;
+        padding-right: var(--espacio-3);
+    }
+}
+
+/* ============================================
+   Formulario de Asignación
+   ============================================ */
+.tarjeta_formulario fieldset {
     display: grid;
     grid-auto-flow: column;
     gap: var(--espacio-3);
@@ -236,13 +364,13 @@ input:focus-visible, select:focus-visible{
     border: 1px solid var(--color-borde);
     border-radius: var(--radio);
 }
-.tarjeta_formulario legend{
+.tarjeta_formulario legend {
     font-weight: 700;
     padding: 0 var(--espacio-2);
 }
 
-/* Botones formulario */
-.btn-primario, .btn-secundario{
+/* Botones */
+.btn-primario, .btn-secundario {
     font: inherit;
     font-weight: 600;
     min-height: var(--area-min);
@@ -252,25 +380,26 @@ input:focus-visible, select:focus-visible{
     border: 3px solid var(--color-primario);
     transition: background-color 0.15s;
 }
-.btn-primario{
+.btn-primario {
     background: var(--color-primario);
-    color: aliceblue;
+    color: var(--color-texto-claro);
 }
 .btn-primario:hover {
     background: var(--color-primario-oscuro);
 }
-.btn-secundario{
+.btn-secundario {
     background: var(--color-superficie);
     color: var(--color-texto);
 }
 .btn-secundario:hover {
     background: var(--color-primario-claro);
 }
-.btn-primario:disabled, .btn-secundario:disabled{
+.btn-primario:disabled, .btn-secundario:disabled {
     opacity: 0.5;
     cursor: not-allowed;
 }
-.acciones{
+
+.acciones {
     display: flex;
     justify-content: flex-end;
     gap: var(--espacio-3);
