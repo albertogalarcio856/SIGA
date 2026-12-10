@@ -405,3 +405,88 @@ input:focus-visible, select:focus-visible {
     gap: var(--espacio-3);
     flex-wrap: wrap;
 }
+/* ============================================
+   Mapa de Municipios (Interactivo)
+   ============================================ */
+.mapa-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: var(--espacio-6);
+    margin-top: var(--espacio-4);
+}
+
+@media (max-width: 1000px) {
+    .mapa-layout {
+        grid-template-columns: 1fr; /* En tablets/celulares el panel baja */
+    }
+}
+
+.mapa-layout section {
+    min-width: 0;
+}
+
+.mapa-container {
+    background: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    padding: var(--espacio-2);
+    overflow: hidden;
+}
+
+#mapa-putumayo {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Colores de los municipios (Usan tus variables) */
+.municipio {
+    stroke: var(--color-borde);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    cursor: pointer;
+    transition: fill 0.2s, stroke 0.2s;
+}
+
+.municipio.libre { fill: var(--color-libre); }
+.municipio.ocupada { fill: var(--color-ocupado); }
+.municipio.mantenimiento { fill: var(--color-mantenimiento); }
+
+/* Hover y Selección */
+.municipio:hover, 
+.municipio:focus-visible, 
+.municipio[aria-pressed="true"] {
+    stroke: var(--color-primario);
+    stroke-width: 5;
+    filter: brightness(0.9);
+    outline: none;
+}
+
+
+.etiquetas-mapa {
+    pointer-events: none;
+    fill: var(--color-texto);
+    text-anchor: middle;
+    font-weight: 600;
+    paint-order: stroke;
+    stroke: var(--color-superficie);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+}
+
+/* Leyenda del mapa */
+.leyenda-mapa {
+    display: flex;
+    gap: var(--espacio-3);
+    flex-wrap: wrap;
+    margin-bottom: var(--espacio-4);
+    padding: 0;
+    list-style: none;
+}
+
+.leyenda-mapa li {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-2);
+    font-size: var(--texto-sm);
+}
