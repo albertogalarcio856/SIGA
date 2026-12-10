@@ -1,6 +1,6 @@
 # INVENTARIO DE COMPONENTES — Front-end SIGA
 
-Este documento registra los componentes identificados a partir del prototipo de AP5 y el código desarrollado. Sirve como guía para la construcción de las plantillas y la futura migración a Tailwind CSS y Vue.js.
+Este documento registra los componentes identificados a partir del prototipo de AP5 y el código desarrollado. Sirve como guía para la construcción de las plantillas y la futura migración a Tailwind CSS y Vue.js...
 
 ## 1. Átomos (Elementos básicos e indivisibles)
 
