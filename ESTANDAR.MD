@@ -31,3 +31,4 @@ SIGA/
 ├── README.md                   # Documentación general
 ├── index.html                  # Archivo principal de entrada (Vite)
 └── mapa.txt                    # Archivo de texto de apoyo
+.....
