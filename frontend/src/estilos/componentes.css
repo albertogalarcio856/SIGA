@@ -15,6 +15,11 @@
     border-left: 4px solid;
 }
 
+.muestra.mantenimiento {
+    background: var(--color-mantenimiento);
+    border: 1px solid var(--color-mantenimiento-texto);
+}
+
 /* Tarjetas */
 .tarjeta{
     display: flex;
@@ -275,4 +280,47 @@ input:focus-visible, select:focus-visible{
     justify-content: flex-end;
     gap: var(--espacio-3);
     flex-wrap: wrap;
+}
+
+
+/* ============================================
+   Tabla Responsive (Tarjetas en móvil)
+   ============================================ */
+@media (max-width: 767px) {
+    .tabla-tarjetas thead {
+        display: none; 
+    }
+    
+    .tabla-tarjetas tbody tr {
+        display: block;
+        margin-bottom: var(--espacio-4);
+        border: 1px solid var(--color-borde);
+        border-radius: var(--radio);
+        background: var(--color-superficie);
+        padding: var(--espacio-3);
+    }
+    
+    .tabla-tarjetas tbody td, 
+    .tabla-tarjetas tbody th {
+        display: flex;
+        justify-content: space-between;
+        padding: var(--espacio-2) 0;
+        border-bottom: 1px solid var(--color-fondo);
+        text-align: right;
+    }
+    
+    .tabla-tarjetas tbody td:last-child, 
+    .tabla-tarjetas tbody th:last-child {
+        border-bottom: none;
+    }
+    
+   
+    .tabla-tarjetas tbody td::before, 
+    .tabla-tarjetas tbody th::before {
+        content: attr(data-titulo);
+        font-weight: 600;
+        color: var(--color-texto-suave);
+        text-align: left;
+        padding-right: var(--espacio-3);
+    }
 }
