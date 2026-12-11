@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Curso | Gestión de ambientes Putumayo</title>
+    
+    <link rel="stylesheet" href="../../estilos/variables.css">
+    <link rel="stylesheet" href="../../estilos/base.css">
+    <link rel="stylesheet" href="../../estilos/componentes.css">
+    <link rel="stylesheet" href="../../estilos/layout.css">
+    
+    <!-- Fuente de Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <header class="encabezado">
+        
+        <p class="marca"><a href="../index.html">Gestión de ambientes e instructores</a></p>
+        <nav aria-label="Menú principal">
+            <ul class="menu">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="consulta-cursos.html" aria-current="page">Cursos</a></li>
+                <li><a href="municipios.html">Municipios</a></li>
+                <li><a href="disponibilidad.html">Disponibilidad</a></li>
+                <li><a href="asignacion.html">Asignación</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="contenido" class="contenido">
+        
+        <h1>Detalle del Curso</h1>
+
+        <section class="tarjeta" aria-labelledby="info-curso" style="margin-bottom: var(--espacio-6);">
+            <h2 id="info-curso" style="margin-top: 0;">Información General</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--espacio-4);">
+                <p><strong>Ficha:</strong> 100001</p>
+                <p><strong>Programa:</strong> Análisis y Desarrollo de Software</p>
+                <p><strong>Municipio:</strong> Puerto Asís</p>
+                <p><strong>Sede:</strong> CAAA - 2</p>
+                <p><strong>Aula:</strong> 103</p>
+                <p><strong>Instructor:</strong> Marlon Monsalve</p>
+            </div>
+        </section>
+
+        <section aria-labelledby="titulo-horario">
+            <h2 id="titulo-horario">Horario Semanal</h2>
+            <div class="tabla-contenedor">
+                <table class="tabla">
+                    <caption>Horario de la ficha 100001, Sede CAAA - 2, Aula 103</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Horario</th>
+                            <th scope="col">Lunes</th>
+                            <th scope="col">Martes</th>
+                            <th scope="col">Miércoles</th>
+                            <th scope="col">Jueves</th>
+                            <th scope="col">Viernes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">7:00 a 12:00</th>
+                            <td>Análisis y Desarrollo de Software</td>
+                            <td>Sin clase</td>
+                            <td>Análisis y Desarrollo de Software</td>
+                            <td>Análisis y Desarrollo de Software</td>
+                            <td>Sin clase</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">13:00 a 18:00</th>
+                            <td>Análisis y Desarrollo de Software</td>
+                            <td>Sin clase</td>
+                            <td>Análisis y Desarrollo de Software</td>
+                            <td>Sin clase</td>
+                            <td>Sin clase</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <p>Centro Agroforestal y Acuícola Arapaima - SENA Regional Putumayo</p>
+    </footer>
+</body>
+
+</html>
