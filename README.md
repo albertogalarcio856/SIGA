@@ -15,5 +15,3 @@ Yerson tobar - Desarrollador Front-end - Configuracion/Yerson_Tobar
 Katherine Maingues - Desarrollador Front-end - Configuracion/Katherine_Maingues
 
 
-
-![alt text](image.png)
