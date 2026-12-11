@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horario Semanal | Gestión de ambientes Putumayo</title>
+    <link rel="stylesheet" href="../../estilos/variables.css">
+    <link rel="stylesheet" href="../../estilos/base.css">
+    <link rel="stylesheet" href="../../estilos/componentes.css">
+    <link rel="stylesheet" href="../../estilos/layout.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <!-- ENCABEZADO Y MENÚ -->
+    <header class="encabezado">
+        <p class="marca"><a href="../index.html">Gestión de <span>ambientes e instructores</span></a></p>
+        <nav aria-label="Menú principal">
+            <ul class="menu">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="consulta-cursos.html">Cursos</a></li>
+                <li><a href="municipios.html">Municipios</a></li>
+                <li><a href="disponibilidad.html">Disponibilidad</a></li>
+                <li><a href="horario.html" aria-current="page">Horario</a></li>
+                <li><a href="asignacion.html">Asignación</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main id="contenido" class="contenido">
+        <h1>Horario del Curso</h1>
+
+        <!-- TARJETA DE INFORMACIÓN (Mejorada) -->
+        <section class="tarjeta" aria-labelledby="info-curso" style="margin-bottom: var(--espacio-6); padding: var(--espacio-4);">
+            <h2 id="info-curso" style="margin-top: 0; border-bottom: 2px solid var(--color-primario-claro); padding-bottom: var(--espacio-2);">Información General</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--espacio-3); margin-top: var(--espacio-4);">
+                <div style="background: var(--color-fondo); padding: var(--espacio-2); border-radius: var(--radio-sm);">
+                    <span style="display: block; font-size: var(--texto-sm); color: var(--color-texto-suave);">Ficha</span>
+                    <strong style="font-size: var(--texto-lg); color: var(--color-primario);">100001</strong>
+                </div>
+                <div style="background: var(--color-fondo); padding: var(--espacio-2); border-radius: var(--radio-sm);">
+                    <span style="display: block; font-size: var(--texto-sm); color: var(--color-texto-suave);">Programa</span>
+                    <strong>Análisis y Desarrollo de Software</strong>
+                </div>
+                <div style="background: var(--color-fondo); padding: var(--espacio-2); border-radius: var(--radio-sm);">
+                    <span style="display: block; font-size: var(--texto-sm); color: var(--color-texto-suave);">Municipio</span>
+                    <strong>Puerto Asís</strong>
+                </div>
+                <div style="background: var(--color-fondo); padding: var(--espacio-2); border-radius: var(--radio-sm);">
+                    <span style="display: block; font-size: var(--texto-sm); color: var(--color-texto-suave);">Sede</span>
+                    <strong>CAAA - 2</strong>
+                </div>
+                <div style="background: var(--color-fondo); padding: var(--espacio-2); border-radius: var(--radio-sm);">
+                    <span style="display: block; font-size: var(--texto-sm); color: var(--color-texto-suave);">Aula</span>
+                    <strong>103</strong>
+                </div>
+                <div style="background: var(--color-fondo); padding: var(--espacio-2); border-radius: var(--radio-sm);">
+                    <span style="display: block; font-size: var(--texto-sm); color: var(--color-texto-suave);">Instructor</span>
+                    <strong>Karol Montenegro</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- TABLA DE HORARIO (Mejorada y Centrada) -->
+        <section aria-labelledby="titulo-horario">
+            <h2 id="titulo-horario">Horario Semanal</h2>
+            <div class="tabla-contenedor">
+                <table class="tabla tabla-tarjetas" style="text-align: center;">
+                    <caption style="text-align: left; margin-bottom: var(--espacio-2);">Horario de la ficha 100001, Sede CAAA - 2, Aula 103</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Horario</th>
+                            <th scope="col">Lunes</th>
+                            <th scope="col">Martes</th>
+                            <th scope="col">Miércoles</th>
+                            <th scope="col">Jueves</th>
+                            <th scope="col">Viernes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Fila Mañana -->
+                        <tr>
+                            <th scope="row" data-titulo="Horario" style="background-color: var(--color-primario); color: white; font-weight: 600;">
+                                07:00 - 12:00
+                            </th>
+                            <td data-titulo="Lunes">ADSO</td>
+                            <td data-titulo="Martes" style="color: var(--color-texto-suave);">Sin clase</td>
+                            <td data-titulo="Miércoles">ADSO</td>
+                            <td data-titulo="Jueves">ADSO</td>
+                            <td data-titulo="Viernes" style="color: var(--color-texto-suave);">Sin clase</td>
+                        </tr>
+                        <!-- Fila Tarde -->
+                        <tr>
+                            <th scope="row" data-titulo="Horario" style="background-color: var(--color-primario); color: white; font-weight: 600;">
+                                13:00 - 18:00
+                            </th>
+                            <td data-titulo="Lunes">ADSO</td>
+                            <td data-titulo="Martes" style="color: var(--color-texto-suave);">Sin clase</td>
+                            <td data-titulo="Miércoles">ADSO</td>
+                            <td data-titulo="Jueves" style="color: var(--color-texto-suave);">Sin clase</td>
+                            <td data-titulo="Viernes" style="color: var(--color-texto-suave);">Sin clase</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="pie">
+        <p>Centro Agroforestal y Acuícola Arapaima - SENA Regional Putumayo</p>
+    </footer>
+</body>
+
+</html>
