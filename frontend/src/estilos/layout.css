@@ -21,3 +21,22 @@
 }
 .barra-filtros .campo { flex: 1 1 12rem; }
 
+.login-page {
+  min-height: calc(100vh - 140px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background: linear-gradient(135deg, #f0fdfa 0%, #f8fafc 100%);
+}
+
+.contenedor {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.contenedor h1 {
+  margin: 0 0 1.5rem;
+  color: #134e4a;
+}
