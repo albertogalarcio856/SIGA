@@ -20,10 +20,12 @@
         <nav aria-label="Menú principal">
             <ul class="menu">
                 <li><a href="../index.html" aria-current="page">Inicio</a></li>
+                <li><a href="login.html">Login</a></li>
                 <li><a href="consulta-cursos.html">Cursos</a></li>
                 <li><a href="municipios.html">Municipios</a></li>
                 <li><a href="disponibilidad.html">Disponibilidad</a></li>
                 <li><a href="asignacion.html">Asignacion</a></li>
+                <li><a href="horario.html">Horario</a></li>
             </ul>
         </nav>
     </header>
@@ -44,13 +46,22 @@
                 </p>
                 <p class="campo">
                     <label for="municipio">Municipio</label>
-                    <select id="municipio" name="municipio" required aria-describedby="error-municipio">
-                        <option value="">--</option>
-                        <option value="puerto-asís">Puerto Asís</option>
-                        <option value="mocoa">Mocoa</option>
-                        <option value="orito">Orito</option>
-                        <option value="puerto-caicedo">Puerto Caicedo</option>
-                    </select>
+                    <select id="municipio">
+    <option value=""> -- </option>
+    <option value="colon">Colón</option>
+    <option value="mocoa">Mocoa</option>
+    <option value="orito">Orito</option>
+    <option value="puerto-asis">Puerto Asís</option>
+    <option value="puerto-caicedo">Puerto Caicedo</option>
+    <option value="puerto-guzman">Puerto Guzmán</option>
+    <option value="puerto-leguizamo">Puerto Leguízamo</option>
+    <option value="san-francisco">San Francisco</option>
+    <option value="san-miguel">San Miguel</option>
+    <option value="santiago">Santiago</option>
+    <option value="sibundoy">Sibundoy</option>
+    <option value="valle-del-guamuez">Valle del Guamuez</option>
+    <option value="villagarzon">Villagarzón</option>
+</select>
                     <span class="error-campo" id="error-municipio"></span>
                 </p>
                 <p class="campo">
@@ -80,10 +91,10 @@
                     <label for="instructor">Instructor</label>
                     <select name="instructor" id="instructor" required aria-describedby="error-instructor">
                         <option value="">--</option>
-                        <option value="instructor-1">Instructor 1</option>
-                        <option value="instructor-2">Instructor 2</option>
-                        <option value="instructor-3">Instructor 3</option>
-                        <option value="instructor-4">Instructor 4</option>
+                        <option value="instructor-1">Marlon Monsalve</option>
+                        <option value="instructor-2">Wilder Pai</option>
+                        <option value="instructor-3">Yerson Tovar</option>
+                        <option value="instructor-4">Katherine Maingues</option>
                     </select>
                     <span class="error-campo" id="error-instructor"></span>
                 </p>
